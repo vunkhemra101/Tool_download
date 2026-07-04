@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-downloader",
+  "version": "1.0.0",
+  "description": "Download TikTok videos and profiles in MP3/MP4 formats with quality options",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

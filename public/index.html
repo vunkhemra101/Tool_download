@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikStream - Premium TikTok Video & Audio Downloader</title>
+  <meta name="description" content="Download TikTok videos without watermark in HD, Standard MP4, or MP3 audio. Download single videos or entire profiles at once.">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <i class="fa-brands fa-tiktok"></i> KHEM<span>Stream </span>
+      </div>
+      <div class="theme-tag">Ultra Quality</div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1>Download TikTok <span>Videos & Profiles</span></h1>
+        <p>Save single videos or download entire user profile feeds in MP4 (HD / SD / Watermarked) or high-quality MP3 format instantly.</p>
+      </section>
+
+      <!-- Search Area -->
+      <section class="search-wrapper">
+        <form id="search-form" class="search-card">
+          <div class="input-container">
+            <i class="fa-solid fa-link input-icon"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              class="search-input" 
+              placeholder="Paste TikTok video/profile URL or username (e.g. @tiktok)..." 
+              required
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" class="btn-primary">
+            <span id="btn-text">Analyze</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Feature Badges -->
+        <div class="features-badges">
+          <div class="feature-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>No Watermark</span>
+          </div>
+          <div class="feature-badge">
+            <i class="fa-solid fa-music"></i>
+            <span>MP3 Audio Extractor</span>
+          </div>
+          <div class="feature-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Bulk Profile Download</span>
+          </div>
+          <div class="feature-badge">
+            <i class="fa-solid fa-bolt"></i>
+            <span>High Speed Server</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skeleton Loading View -->
+      <section id="loading-state" class="loading-container">
+        <div class="loading-header skeleton-loading"></div>
+        <div class="loading-grid">
+          <div class="loading-card skeleton-loading"></div>
+          <div class="loading-card skeleton-loading"></div>
+          <div class="loading-card skeleton-loading"></div>
+        </div>
+      </section>
+
+      <!-- Error Alert View -->
+      <section id="error-state" class="error-container">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h3 id="error-title">An error occurred</h3>
+        <p id="error-message">We couldn't retrieve the content. Please verify the URL/username and try again.</p>
+      </section>
+
+      <!-- Single Video Results -->
+      <section id="single-video-result" class="result-section">
+        <div class="single-video-layout">
+          <!-- Left Column: Video Preview -->
+          <div class="video-preview-wrapper">
+            <img id="video-cover" class="video-preview-image" src="" alt="Video Cover">
+            <div id="play-preview-btn" class="video-preview-play-btn">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <!-- Interactive HTML5 Player (initially hidden) -->
+            <video id="video-player" style="display:none; width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:3;" controls></video>
+          </div>
+
+          <!-- Right Column: Details & Downloads -->
+          <div class="video-details">
+            <h2 id="video-desc" class="video-title">TikTok Video Title Description</h2>
+            
+            <!-- Creator info -->
+            <div class="creator-card">
+              <img id="creator-avatar" class="creator-avatar" src="" alt="Creator Avatar">
+              <div class="creator-info">
+                <h4 id="creator-name">Nickname</h4>
+                <p id="creator-handle">@username</p>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+              <div class="stat-item">
+                <i class="fa-solid fa-play"></i>
+                <span id="stat-views">0</span>
+                <label>Views</label>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-heart"></i>
+                <span id="stat-likes">0</span>
+                <label>Likes</label>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-comment"></i>
+                <span id="stat-comments">0</span>
+                <label>Comments</label>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-share"></i>
+                <span id="stat-shares">0</span>
+                <label>Shares</label>
+              </div>
+            </div>
+
+            <!-- Download Options -->
+            <div class="download-card">
+              <h3>Available Quality Options</h3>
+              <div class="download-options">
+                <a id="dl-hd" href="#" class="download-btn">
+                  <span><i class="fa-solid fa-video"></i> MP4 Video (HD - No Watermark)</span>
+                  <div class="download-btn-meta">
+                    <span class="badge">HD</span>
+                    <span id="size-hd">0 MB</span>
+                  </div>
+                </a>
+                <a id="dl-sd" href="#" class="download-btn">
+                  <span><i class="fa-solid fa-video"></i> MP4 Video (Standard - No Watermark)</span>
+                  <div class="download-btn-meta">
+                    <span class="badge">SD</span>
+                    <span id="size-sd">0 MB</span>
+                  </div>
+                </a>
+                <a id="dl-wm" href="#" class="download-btn">
+                  <span><i class="fa-solid fa-video"></i> MP4 Video (With Watermark)</span>
+                  <div class="download-btn-meta">
+                    <span class="badge">WM</span>
+                    <span id="size-wm">0 MB</span>
+                  </div>
+                </a>
+                <a id="dl-mp3" href="#" class="download-btn">
+                  <span><i class="fa-solid fa-music"></i> MP3 Audio (Original Sound)</span>
+                  <div class="download-btn-meta">
+                    <span class="badge">Audio</span>
+                    <span id="size-mp3">0 MB</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Feed Results -->
+      <section id="profile-result" class="result-section">
+        <div class="profile-feed-layout">
+          <!-- Profile Header Card -->
+          <div class="profile-header-card">
+            <div class="profile-main-info">
+              <img id="profile-avatar" class="profile-avatar-large" src="" alt="Profile Avatar">
+              <div class="profile-meta-text">
+                <h2 id="profile-name">User Name</h2>
+                <p id="profile-handle" class="handle">@username</p>
+                <p id="profile-bio" class="bio">User biography text...</p>
+              </div>
+            </div>
+            <div class="profile-counts">
+              <div class="count-item" style="border-right: 1px solid var(--border-color); padding-right: 20px;">
+                <span id="profile-count-followers">0</span>
+                <label>Followers</label>
+              </div>
+              <div class="count-item" style="border-right: 1px solid var(--border-color); padding-right: 20px; padding-left: 20px;">
+                <span id="profile-count-following">0</span>
+                <label>Following</label>
+              </div>
+              <div class="count-item" style="padding-left: 20px;">
+                <span id="profile-count-likes">0</span>
+                <label>Likes</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Grid Toolbar -->
+          <div class="feed-toolbar">
+            <div class="feed-title">
+              <i class="fa-solid fa-circle-play"></i> Creator Videos (<span id="profile-video-count">0</span>)
+            </div>
+            <div class="feed-actions">
+              <button id="btn-select-all" class="btn-secondary">
+                <i class="fa-solid fa-square-check"></i> Select All
+              </button>
+              <button id="btn-download-selected" class="btn-primary" style="padding: 10px 20px; font-size: 13px;" disabled>
+                <i class="fa-solid fa-download"></i> Download Selected (<span id="selected-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Video Grid -->
+          <div id="profile-video-grid" class="video-grid">
+            <!-- Cards will be injected dynamically -->
+          </div>
+
+          <!-- Load More Button -->
+          <div id="load-more-container" class="load-more-container" style="display: none;">
+            <button id="btn-load-more" class="btn-secondary" style="padding: 14px 32px; font-size: 14px;">
+              <i class="fa-solid fa-circle-arrow-down"></i> Load More Videos
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 TikStream Downloader. We are not affiliated with TikTok or ByteDance.</p>
+    </footer>
+  </div>
+
+  <!-- Format/Resolution Selector Modal -->
+  <div id="download-modal" class="modal">
+    <div class="modal-content">
+      <i class="modal-close fa-solid fa-xmark" id="modal-close-btn"></i>
+      <h3 id="modal-video-title" class="modal-title">Select Quality / Format</h3>
+      <p class="modal-desc">Choose your preferred download resolution or audio extract format.</p>
+      <div class="download-options" id="modal-options-list">
+        <!-- Dynamic options will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Queue Progress Panel -->
+  <div id="queue-panel" class="queue-panel">
+    <div class="queue-header">
+      <h4><i class="fa-solid fa-spinner fa-spin"></i> Active Downloads</h4>
+      <span id="queue-badge" class="badge">0</span>
+    </div>
+    <div id="queue-items" class="queue-items">
+      <!-- Active download queue items will be injected here -->
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
